@@ -1,0 +1,23 @@
+def merge_lists(list1, list2):
+    result = []
+    i = j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] < list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+
+    result.extend(list1[i:])
+    result.extend(list2[j:])
+    
+    return result
+
+# Input
+list1 = list(map(int, input("Enter sorted list 1: ").split()))
+list2 = list(map(int, input("Enter sorted list 2: ").split()))
+
+# Output
+print("Merged list:", merge_lists(list1, list2))
